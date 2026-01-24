@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+mlruns/.DS_Store
+mlruns/.trash
+mlruns/**/.DS_Store
+
+data/monitoring/*
+reports/*
