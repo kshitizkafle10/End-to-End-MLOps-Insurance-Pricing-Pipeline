@@ -11,3 +11,10 @@ data/processed/*
 # MLflow
 mlruns/
 mlflow.db
+
+data/monitoring/*
+!data/monitoring/.gitkeep
+
+reports/*
+!reports/.gitkeep
+
