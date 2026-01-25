@@ -225,6 +225,38 @@ docker compose down
 
 ------------------------------------------------------------------------
 
+## Screenshots
+
+### Swagger UI
+![Swagger UI showing endpoints](assets/swagger_endpoints.png)
+
+### Swagger Predict Response
+![Swagger showing a real prediction result](assets/swagger_predict_response_1.png)
+![Swagger showing a real prediction result 2](assets/swagger_predict_response_2.png)        
+
+### MLflow "Model Registry" showing alias @production
+![Model Registry/alias @production](assets/mlflow_registry_production_alias.png)
+
+### MLflow Runs
+![MLflow Runs](assets/mlflow_runs_1.png)
+![MLflow Runs 2](assets/mlflow_runs_2.png)
+              
+### Prediction log file proof (monitoring)
+![Prediction log file proof (monitoring)](assets/prediction_logging.png)
+
+### Docker Compose Deployment
+The API is fully containerised and can be started locally using Docker Compose (reproducible setup, no local Python required).
+
+![Docker Compose build and uvicorn running](assets/docker_compose_up_and_uvicorn.png)
+![Swagger UI (Docker deployment)](assets/docker_swagger_docs.png)
+![Prediction request in Terminal](assets/prediction_terminal.png)
+![Docker container running in Docker Desktop ](assets/docker_desktop.png)
+
+### Drift Report (Evidently)
+![Drift Report](assets/evidently_drift_report.png)
+
+------------------------------------------------------------------------
+
 ## Troubleshooting
 
 -   **Address already in use** → run Uvicorn on another port (e.g. `--port 8003`)
