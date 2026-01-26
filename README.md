@@ -5,6 +5,7 @@ An end-to-end MLOps project that trains an insurance pricing model, tracks exper
 ------------------------------------------------------------------------
 ## Live Demo (Render)
 
+- Root Page: https://end-to-end-mlops-insurance-pricing.onrender.com/
 - Swagger UI: https://end-to-end-mlops-insurance-pricing.onrender.com/docs  
 - Health Check: https://end-to-end-mlops-insurance-pricing.onrender.com/health  
 - OpenAPI Schema: https://end-to-end-mlops-insurance-pricing.onrender.com/openapi.json  
