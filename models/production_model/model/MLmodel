@@ -1,0 +1,52 @@
+artifact_path: /Users/admin/End-to-End-MLOps-Insurance-Pricing-Pipeline/mlruns/4/models/m-e1dc9b66a72f4e9f8ac23b540d5aa231/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.12
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: cloudpickle
+    sklearn_version: 1.7.2
+is_signature_from_type_hint: false
+mlflow_version: 3.6.0
+model_id: m-e1dc9b66a72f4e9f8ac23b540d5aa231
+model_size_bytes: 1752041
+model_uuid: m-e1dc9b66a72f4e9f8ac23b540d5aa231
+prompts: null
+run_id: f77e04f9d14546e2bb7e35cae7c5830f
+saved_input_example_info:
+  artifact_path: input_example.json
+  pandas_orient: split
+  serving_input_path: serving_input_example.json
+  type: dataframe
+signature:
+  inputs: '[{"type": "double", "name": "age", "required": true}, {"type": "string",
+    "name": "gender", "required": true}, {"type": "string", "name": "marital_status",
+    "required": true}, {"type": "string", "name": "employment_status", "required":
+    true}, {"type": "double", "name": "income", "required": true}, {"type": "string",
+    "name": "region", "required": true}, {"type": "double", "name": "postcode_risk_score",
+    "required": true}, {"type": "string", "name": "car_make", "required": true}, {"type":
+    "string", "name": "car_model", "required": true}, {"type": "double", "name": "car_year",
+    "required": true}, {"type": "double", "name": "car_value", "required": true},
+    {"type": "double", "name": "mileage_per_year", "required": true}, {"type": "double",
+    "name": "years_licensed", "required": true}, {"type": "double", "name": "past_accidents",
+    "required": true}, {"type": "double", "name": "past_claims", "required": true},
+    {"type": "double", "name": "speeding_violations", "required": true}, {"type":
+    "double", "name": "driving_record_score", "required": true}, {"type": "string",
+    "name": "previous_insurer", "required": true}, {"type": "double", "name": "years_with_previous_insurer",
+    "required": true}, {"type": "double", "name": "previous_premium", "required":
+    true}, {"type": "string", "name": "coverage_type", "required": true}, {"type":
+    "double", "name": "no_claim_bonus", "required": true}, {"type": "double", "name":
+    "loyalty_score", "required": true}, {"type": "double", "name": "web_visits_last_30_days",
+    "required": true}, {"type": "double", "name": "clicked_marketing_email", "required":
+    true}]'
+  outputs: '[{"type": "tensor", "tensor-spec": {"dtype": "float64", "shape": [-1]}}]'
+  params: null
+type_hint_from_example: false
+utc_time_created: '2025-12-25 21:43:41.444484'
