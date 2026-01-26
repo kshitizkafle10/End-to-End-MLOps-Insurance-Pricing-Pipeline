@@ -217,6 +217,13 @@ API:
 
 -   `http://127.0.0.1:8003`
 
+Docker curl test:
+
+```bash
+API_URL=http://127.0.0.1:8003 ./examples/curl_predict.sh
+
+```
+
 Stop services:
 
 ```bash
