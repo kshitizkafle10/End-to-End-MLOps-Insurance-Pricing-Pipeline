@@ -3,6 +3,13 @@
 An end-to-end MLOps project that trains an insurance pricing model, tracks experiments with MLflow, promotes a champion model to the MLflow Model Registry (via alias), serves the production model through FastAPI, and adds basic monitoring (prediction logging + drift reporting). The repository also includes automated tests, CI-friendly test mode, and Docker deployment using Docker Compose.
 
 ------------------------------------------------------------------------
+## Live Demo (Render)
+
+- Swagger UI: https://end-to-end-mlops-insurance-pricing.onrender.com/docs  
+- Health Check: https://end-to-end-mlops-insurance-pricing.onrender.com/health  
+- OpenAPI Schema: https://end-to-end-mlops-insurance-pricing.onrender.com/openapi.json  
+
+------------------------------------------------------------------------
 
 ## Table of Contents
 
@@ -14,8 +21,10 @@ An end-to-end MLOps project that trains an insurance pricing model, tracks exper
 -   [MLflow Tracking and Model Registry](#mlflow-tracking-and-model-registry)
 -   [Run the API Locally](#run-the-api-locally)
 -   [Testing](#testing)
+-   [How to Test a Prediction](#how-to-test)
 -   [Monitoring](#monitoring)
 -   [Docker Deployment](#docker-deployment)
+-   [Screenshots](#Screenshots)
 -   [Troubleshooting](#troubleshooting)
 -   [Next Improvements](#next-improvements)
 -   [License](#license)
@@ -184,6 +193,15 @@ CI-friendly mode (skip model loading):
 ```bash
 SKIP_MODEL_LOAD=1 pytest -q
 ```
+------------------------------------------------------------------------
+
+## How to Test
+1. Open the Swagger UI link above
+2. Expand `POST /predict`
+3. Click **Try it out**
+4. Paste the example JSON payload (full set of fields)
+5. Click **Execute**
+
 
 ------------------------------------------------------------------------
 
