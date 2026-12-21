@@ -3,6 +3,7 @@ import os
 from typing import Any
 import pandas as pd
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 from pathlib import Path
@@ -14,6 +15,18 @@ from src.deployment.model_loader import load_champion_model
 
 
 app = FastAPI(title="Insurance Pricing API", version="1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "https://kshitizkafle.uk",
+        "https://www.kshitizkafle.uk",
+        "http://localhost:4321",
+        "http://127.0.0.1:4321",
+    ],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+    allow_credentials=False,
+)
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 PRED_LOG_PATH = PROJECT_ROOT / "data" / "monitoring" / "prediction_log.csv"
 
@@ -78,23 +91,75 @@ def root():
     return """
     <html>
       <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Insurance Pricing API</title>
+        <style>
+          * { box-sizing: border-box; }
+          body {
+            margin: 0;
+            padding: 32px 16px;
+            color: #172033;
+            background: #f4f6fa;
+            font-family: Arial, sans-serif;
+          }
+          main { width: min(100%, 820px); margin: 0 auto; }
+          header, section {
+            padding: clamp(20px, 5vw, 34px);
+            background: #fff;
+            border: 1px solid #dfe5ef;
+            border-radius: 14px;
+          }
+          header { margin-bottom: 20px; }
+          h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 5vw, 2.4rem); }
+          p { color: #526078; line-height: 1.65; }
+          .demo-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 13px 18px;
+            border-radius: 8px;
+            color: #fff;
+            background: #155eef;
+            font-weight: 700;
+            line-height: 1.4;
+            text-decoration: none;
+          }
+          .demo-link:hover { background: #1049bd; }
+          h2 { margin: 0 0 12px; font-size: 1.25rem; }
+          nav { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; }
+          a { color: #155eef; }
+          .instructions { margin: 0 0 14px; }
+          pre {
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+            padding: 16px;
+            border-radius: 8px;
+            background: #f3f6fb;
+            color: #172033;
+            font: .88rem/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+          }
+          .response-example { margin-top: 18px; }
+          @media (max-width: 480px) { body { padding: 16px 10px; } }
+        </style>
       </head>
-      <body style="font-family: Arial, sans-serif; padding: 24px;">
-        <h1>Insurance Pricing API</h1>
-        <p>This API serves an insurance pricing model trained and tracked with MLflow.</p>
+      <body>
+        <main>
+          <header>
+            <h1>Insurance Pricing API</h1>
+            <p>This is the FastAPI model API behind the insurance pricing demo on my portfolio. It serves an insurance pricing model tracked with MLflow.</p>
+            <a class="demo-link" href="https://kshitizkafle.uk/work/insurance-pricing/demo/">Try the friendly demo on my portfolio</a>
+            <nav aria-label="API links">
+              <a href="/docs">Swagger UI (/docs)</a>
+              <a href="/health">Health Check (/health)</a>
+              <a href="/openapi.json">OpenAPI Schema (/openapi.json)</a>
+            </nav>
+          </header>
 
-        <h3>Quick Links</h3>
-        <ul>
-          <li><a href="/docs">Swagger UI (/docs)</a></li>
-          <li><a href="/health">Health Check (/health)</a></li>
-          <li><a href="/openapi.json">OpenAPI Schema (/openapi.json)</a></li>
-        </ul>
-
-        <h3>How to Use</h3>
-        <p><b>POST /predict</b> with JSON body:</p>
-        <pre style="background:#f4f4f4; padding:12px; border-radius:8px;">
-{
+          <section>
+            <h2>Make a prediction</h2>
+            <p class="instructions">To try this in the browser, open Swagger UI, expand POST /predict, choose Try it out, paste or edit the JSON, then Execute.</p>
+            <pre>{
   "features": {
     "age": 37,
     "gender": "Male",
@@ -122,21 +187,15 @@ def root():
     "web_visits_last_30_days": 2,
     "clicked_marketing_email": 0
   }
-}
-
-        </pre>
-
-        <p>Response example:</p>
-        <pre style="background:#f4f4f4; padding:12px; border-radius:8px;">
-{
+}</pre>
+            <div class="response-example">
+              <h2>Response example</h2>
+              <pre>{
   "prediction": 324.54
-}
-        </pre>
-
-        <hr />
-        <p style="color:#777; font-size: 13px;">
-          Deployed on Render • Built with FastAPI + MLflow • Containerized with Docker
-        </p>
+}</pre>
+            </div>
+          </section>
+        </main>
       </body>
     </html>
     """

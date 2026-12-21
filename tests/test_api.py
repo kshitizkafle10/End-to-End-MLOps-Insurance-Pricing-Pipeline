@@ -5,6 +5,27 @@ from fastapi.testclient import TestClient
 
 from src.deployment.app import app
 
+def test_homepage_contains_portfolio_demo_link():
+    with TestClient(app) as client:
+        r = client.get("/")
+        assert r.status_code == 200
+        assert "Insurance Pricing API" in r.text
+        assert 'href="https://kshitizkafle.uk/work/insurance-pricing/demo/"' in r.text
+        assert "Try the friendly demo on my portfolio" in r.text
+
+def test_predict_cors_preflight_allows_portfolio_origin():
+    with TestClient(app) as client:
+        r = client.options(
+            "/predict",
+            headers={
+                "Origin": "https://kshitizkafle.uk",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        assert r.status_code == 200
+        assert r.headers["access-control-allow-origin"] == "https://kshitizkafle.uk"
+
 def test_health():
     with TestClient(app) as client:
         r = client.get("/health")
